@@ -68,6 +68,17 @@ per finding and exits 1 on any. It also exits 1, with the reason on stderr,
 when it could not run (no `git` or `yq`, a file `yq` cannot parse), so a lint
 that did not run never reads as clean. It has no options.
 
+As a library, for a caller that parses workflows and actions with its own
+tools: `judge_parents` takes every workflow of a repository, each by its path
+and parsed document, and `judge_manifest` takes one parsed action manifest.
+Each returns what the command reports for those files. The package root exports
+them and the other judges a caller with its own parser needs, and
+`src/actions_silent_lint/__init__.py` lists them:
+
+```python
+from actions_silent_lint import judge_manifest, judge_parents
+```
+
 ## What it checks
 
 Every file is parsed by `yq` with anchors and aliases expanded, so a value is
