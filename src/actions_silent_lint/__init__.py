@@ -2,10 +2,12 @@
 no action manifest holds an expression GitHub refuses to load. See
 the README.
 
-There are two interfaces. The command (cli.py) finds a repository's files and
-parses them with yq. A caller that parses with its own tools calls the judges
-instead, which take parsed documents; they are imported from here, and each is
-documented where it is defined:
+The command (cli.py) finds a repository's files and parses them with yq.
+Library callers supply one JSON-compatible document per file, with YAML aliases
+resolved and keys such as `on` preserved as strings. Callers report parse errors
+before invoking the judges so an unreadable file cannot pass unchecked.
+
+The package root exports these names. The definitions document their behavior:
 
     judge_parents        parents.judge, over every workflow of a repository
     judge_manifest       manifests.judge, over one action manifest
