@@ -68,10 +68,32 @@ per finding and exits 1 on any. It also exits 1, with the reason on stderr,
 when it could not run (no `git` or `yq`, a file `yq` cannot parse), so a lint
 that did not run never reads as clean. It has no options.
 
+As a library, install from this source checkout:
+
+```sh
+python3 -m pip install .
+```
+
+`judge_parents` takes every workflow of a repository, each by its path and
+parsed document, and `judge_manifest` takes one parsed action manifest. The
+caller provides one JSON-compatible document per file, equivalent to what the
+command decodes from `yq` after alias expansion. Keep `on` as a string key and
+preserve scalar types, so a bare `true` remains a boolean. Treat parse failures
+as lint failures before calling the judges.
+
+Report the `unchecked` entries from `judge_parents` even when its `findings`
+list is empty. See
+[`src/actions_silent_lint/__init__.py`](src/actions_silent_lint/__init__.py)
+for the other package-root exports.
+
+```python
+from actions_silent_lint import judge_manifest, judge_parents
+```
+
 ## What it checks
 
-Every file is parsed by `yq` with anchors and aliases expanded, so a value is
-judged as GitHub reads it, not as it is written.
+The command parses each file with `yq` and expands anchors and aliases before
+passing the parsed documents to the judges.
 
 **`workflow_run` triggers.** Each tracked `.github/workflows/*.yml` and
 `*.yaml`, in that directory itself as GitHub reads it. Every entry of
