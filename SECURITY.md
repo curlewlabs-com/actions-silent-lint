@@ -10,8 +10,9 @@ Do not open a public issue for security vulnerabilities.
 
 ## Scope
 
-The lint reads workflow and action files and runs `git ls-files` and `yq`. It
-never runs what it reads. The security surface is:
+The lint analyzes workflows and actions without executing their contents.
+Library callers supply parsed documents and are responsible for discovering
+and parsing files. The command and action also rely on:
 
 - **The `git` and `yq` it runs.** These are the first on `PATH`, trusted the way
   `python3` is. Each is given a file name, never file contents as arguments.

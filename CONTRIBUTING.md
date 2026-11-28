@@ -37,10 +37,10 @@ repository shares (ruff, shellcheck, actionlint and others) through the
   `tests/test_patterns.py`, measured, not inferred.
 - **No options.** An option is added only for a user who cannot use the lint
   without it.
-- **Read the parsed document.** Workflows and actions are read through `yq`,
-  never by a text pattern over the source.
-- **Standard library only at runtime.** `git` and `yq` are the only other
-  requirements.
+- **Read the parsed document.** The command parses workflows and actions with
+  `yq`. Library callers supply parsed documents to the judges.
+- **Standard library only for the judges.** The command also needs `git` and
+  `yq` to discover and parse files.
 - **The action's steps call scripts.** Each `run:` in `action.yml` is one call
   of an executable file in this repository, so shellcheck reads all of the shell
   the action runs.
