@@ -13,8 +13,8 @@ authors = [{ name = "Curlew Labs" }]
 # The python3 the current Ubuntu hosted runner image ships; the package's
 # __init__ refuses anything older with a message.
 requires-python = ">=3.12"
-# Nothing from PyPI: the package runs on the standard library, plus git and
-# mikefarah's yq on PATH, which list and parse the workflows and actions.
+# The judges use the standard library. The command needs git and mikefarah's
+# yq on PATH to discover and parse the files it judges.
 dependencies = []
 classifiers = [
   "Programming Language :: Python :: 3",
