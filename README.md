@@ -56,10 +56,13 @@ As a GitHub Action, after a checkout. Pin it by commit:
 
 As a command, from inside a repository, with `git` and
 [mikefarah's yq](https://github.com/mikefarah/yq) on `PATH` (GitHub's Linux and
-macOS runner images ship both):
+macOS runner images ship both).
+
+Replace `<tag>` with the tag shown on the
+[latest release page](https://github.com/curlewlabs-com/actions-silent-lint/releases/latest).
 
 ```sh
-pip install git+https://github.com/curlewlabs-com/actions-silent-lint@v0.3.0
+pip install 'git+https://github.com/curlewlabs-com/actions-silent-lint@<tag>'
 actions-silent-lint
 ```
 
