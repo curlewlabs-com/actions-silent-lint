@@ -3,9 +3,11 @@ no action manifest holds an expression GitHub refuses to load. See
 the README.
 
 The command (cli.py) finds a repository's files and parses them with yq.
-Library callers supply one JSON-compatible document per file, with YAML aliases
-resolved and keys such as `on` preserved as strings. Callers report parse errors
-before invoking the judges so an unreadable file cannot pass unchecked.
+Library callers supply one JSON-compatible document per file, equivalent to
+what the command decodes from yq after alias expansion, with `on` kept as a
+string key and scalar types preserved. Treat parse errors as lint failures
+before invoking the judges. Report the `unchecked` entries from `judge_parents`
+even if it returns no findings.
 
 The package root exports these names. The definitions document their behavior:
 

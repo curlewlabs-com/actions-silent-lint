@@ -76,9 +76,13 @@ python3 -m pip install .
 
 `judge_parents` takes every workflow of a repository, each by its path and
 parsed document, and `judge_manifest` takes one parsed action manifest. The
-caller provides one JSON-compatible document per file, with YAML aliases
-resolved and keys such as `on` preserved as strings. Report parse failures
-before calling the judges so an unreadable file cannot pass unchecked. See
+caller provides one JSON-compatible document per file, equivalent to what the
+command decodes from `yq` after alias expansion. Keep `on` as a string key and
+preserve scalar types, so a bare `true` remains a boolean. Treat parse failures
+as lint failures before calling the judges.
+
+Report the `unchecked` entries from `judge_parents` even when its `findings`
+list is empty. See
 [`src/actions_silent_lint/__init__.py`](src/actions_silent_lint/__init__.py)
 for the other package-root exports.
 
